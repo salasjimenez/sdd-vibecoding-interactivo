@@ -1,0 +1,151 @@
+/* Etapa 3: integra MudBlazor con los estilos originales del dojo.
+   Solo se usan CSS y componentes Razor; no hay scripts propios. */
+:root {
+    --mud-palette-primary: #d34f48;
+    --mud-palette-secondary: #e5b971;
+    --samurai-focus: #f1c378;
+}
+
+/* Blazor + MudLayout ocupan toda la altura disponible. */
+.samurai-layout { min-height: 100dvh; }
+.samurai-main-content {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background: transparent;
+}
+.samurai-main-content .site-main { flex: 1; }
+
+/* Barra de la aplicacion. Los tokens de color proceden de SamuraiTheme.cs. */
+.samurai-appbar.mud-appbar {
+    background-color: #0b131dec;
+    border-bottom: 1px solid rgba(229, 185, 113, .16);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+}
+.samurai-header-inner.mud-container {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    min-height: 75px;
+}
+.samurai-appbar .site-brand { white-space: nowrap; }
+.samurai-navigation { display: flex; gap: .35rem; align-items: center; }
+.samurai-navigation .mud-button-root {
+    border-radius: 8px;
+    color: #e1e8ee;
+    font-size: .85rem;
+    font-weight: 700;
+    white-space: nowrap;
+    text-transform: none;
+}
+.samurai-navigation .mud-button-root:hover { background-color: rgba(229,185,113,.11); }
+.samurai-version {
+    color: #f1c378;
+    border: 1px solid #745638;
+    background: #39291d;
+    border-radius: 20px;
+    padding: .36rem .62rem;
+    font-size: .7rem;
+    font-weight: 800;
+    letter-spacing: .08em;
+}
+
+/* La biblioteca es responsable del comportamiento; CSS solo presenta. */
+.samurai-stage-three .mud-typography.hero-description,
+.samurai-stage-three .hero-description {
+    margin: 1.65rem 0 2rem;
+    color: #b6c2cf;
+    font-size: 1.05rem;
+    line-height: 1.85;
+}
+.samurai-stage-three .hero-eyebrow,
+.status-page .eyebrow { color: #e5b971; }
+.samurai-stage-three .mud-button-root,
+.status-page .mud-button-root,
+.notfound-page .mud-button-root {
+    border-radius: 9px;
+    font-weight: 800;
+    text-transform: none;
+    letter-spacing: 0;
+    min-height: 48px;
+}
+.samurai-stage-three .samurai-cta.mud-button-root,
+.notfound-page .samurai-cta.mud-button-root {
+    box-shadow: 0 9px 26px rgba(179, 49, 44, .22);
+}
+.samurai-stage-three .samurai-cta-outline.mud-button-root,
+.status-page .samurai-cta-outline.mud-button-root {
+    border-color: rgba(229,185,113,.58);
+}
+
+/* Los paths siguen sin ser botones: no hay lecciones jugables aun. */
+.samurai-mud-card.mud-card {
+    border-color: #3b4755;
+    background-color: #14202b;
+    border-radius: 12px;
+    min-width: 0;
+    overflow: hidden;
+}
+.samurai-mud-card .samurai-card-inner.mud-card-content {
+    padding: 0;
+    min-height: inherit;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+.samurai-mud-card .samurai-card-inner.mud-card-content:last-child { padding-bottom: 0; }
+.samurai-mud-card.path-card-academic { border-top: 3px solid #d34f48; }
+.samurai-mud-card.path-card-professional { border-top: 3px solid #e5b971; }
+.samurai-mud-card .path-card-topline { margin-bottom: 1.5rem; }
+.samurai-mud-card .path-label { margin-top: auto; }
+
+.samurai-preview-alert.mud-alert {
+    margin: 1.5rem 0 2.7rem;
+    background-color: rgba(18, 32, 44, .85);
+    color: #d0e1ee;
+    border-color: #4b697d;
+    font-size: .85rem;
+}
+.samurai-mud-paper.mud-paper {
+    border-color: #2b3949;
+    border-radius: 10px;
+    background-color: #14202b;
+}
+.samurai-status-alert.mud-alert {
+    margin: 2rem 0;
+    color: #e6d3b9;
+    border-color: #725638;
+    background: rgba(62, 44, 24, .5);
+}
+
+/* Mantener alto contraste en navegacion con teclado y dispositivos tactiles. */
+.samurai-navigation .mud-button-root:focus-visible,
+.samurai-stage-three .mud-button-root:focus-visible,
+.status-page .mud-button-root:focus-visible,
+.notfound-page .mud-button-root:focus-visible {
+    outline: 3px solid var(--samurai-focus);
+    outline-offset: 3px;
+}
+
+@media (max-width: 650px) {
+    .samurai-header-inner.mud-container { padding-left: .65rem; padding-right: .65rem; }
+    .samurai-header-inner .site-brand-wordmark small { display: none; }
+    .samurai-version { display: none; }
+    .samurai-navigation { gap: 0; }
+    .samurai-navigation .mud-button-root { font-size: .75rem; padding: .4rem .45rem; min-width: 0; }
+    .samurai-mud-card .samurai-card-inner.mud-card-content { padding: 0; }
+}
+@media (max-width: 400px) {
+    .samurai-header-inner .site-brand-wordmark strong { font-size: .86rem; letter-spacing: .11em; }
+    .samurai-header-inner .site-brand-emblem { width: 38px; height: 38px; }
+    .samurai-header-inner .site-brand-emblem img { width: 34px; height: 34px; }
+    .samurai-navigation .mud-button-root { font-size: .7rem; padding: .35rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .samurai-stage-three .mud-button-root,
+    .samurai-mud-card { animation: none !important; transition: none !important; }
+}

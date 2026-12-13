@@ -57,7 +57,7 @@ def main() -> int:
         ('<main id="main-content"' in layout and 'class="skip-link"' in layout, "Falta navegacion accesible"),
         ('@page "/"' in home and '@page "/estado"' in status, "Faltan rutas"),
         ('@ProjectDefinition.AcademicLevels' in home and '@ProjectDefinition.ProfessionalClans' in home, "Los contadores deben venir de Samurai.Core"),
-        ('Vista visual preliminar de la Etapa 2' in home, "Falta indicar que es una vista preliminar"),
+        ('Vista visual preliminar de la Etapa ' in home, "Falta indicar que es una vista preliminar"),
         ('prefers-reduced-motion' in css, "Falta soporte de movimiento reducido"),
         ('@media (max-width: 580px)' in css, "Falta diseno responsive"),
         (not re.search(r'<script[^>]+src=["\']https?://', index, re.IGNORECASE), "No usar JavaScript remoto en el host"),

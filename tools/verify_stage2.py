@@ -71,14 +71,17 @@ def main() -> int:
 
     packages = ET.parse(ROOT / "Directory.Packages.props").getroot()
     versions = {p.attrib["Include"]: p.attrib.get("Version", "") for p in packages.findall(".//PackageVersion")}
+    # El alcance original sigue siendo obligatorio, pero se permiten parches de seguridad
+    # y nuevos paquetes expresamente introducidos en etapas posteriores.
     expected = {
-        "Microsoft.AspNetCore.Components.WebAssembly": "10.0.15",
-        "Microsoft.AspNetCore.Components.WebAssembly.DevServer": "10.0.15",
         "xunit.v3.mtp-off": "4.0.3",
         "xunit.runner.visualstudio": "4.0.1",
         "Microsoft.NET.Test.Sdk": "18.11.1",
     }
-    check(versions == expected, "Las versiones de paquetes no coinciden con la lista aprobada", problems)
+    for name, version in expected.items():
+        check(versions.get(name) == version, f"Version de {name} no esperada", problems)
+    for name in ("Microsoft.AspNetCore.Components.WebAssembly", "Microsoft.AspNetCore.Components.WebAssembly.DevServer"):
+        check(versions.get(name) in {"10.0.15", "10.0.16"}, f"{name}: se esperaba un parche .NET 10 LTS aprobado", problems)
     for name in ("Samurai.Core", "Samurai.Web", "Samurai.Tests"):
         project = ET.parse(ROOT / name / f"{name}.csproj").getroot()
         for ref in project.findall(".//PackageReference"):

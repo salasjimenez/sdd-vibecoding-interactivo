@@ -3,42 +3,44 @@
 <PageTitle>SAMURAI | Estado técnico</PageTitle>
 
 <section class="status-page" aria-labelledby="status-title">
-    <p class="eyebrow">TRANSPARENCIA DEL PROYECTO · V2</p>
-    <h1 id="status-title">El dojo se está construyendo.</h1>
-    <p class="status-intro">Esta versión demuestra la estructura de la solución y el funcionamiento de Blazor WebAssembly. No representa un MVP jugable.</p>
+    <MudText Typo="Typo.overline" Class="eyebrow">TRANSPARENCIA DEL PROYECTO · V3</MudText>
+    <h1 id="status-title">El dojo ya tiene identidad visual.</h1>
+    <MudText Typo="Typo.body1" Class="status-intro">
+        La solución Blazor WebAssembly funciona con componentes MudBlazor y un tema oscuro propio.
+        Esta etapa valida la interfaz base, no un MVP jugable.
+    </MudText>
 
     <div class="status-summary">
-        <div><span class="status-summary-label">ETAPA ACTUAL</span><strong>02 / @ProjectDefinition.TotalStages</strong></div>
-        <div><span class="status-summary-label">PLATAFORMA</span><strong>Blazor WASM</strong></div>
-        <div><span class="status-summary-label">ARQUITECTURA</span><strong>3 proyectos .NET</strong></div>
+        <div><span class="status-summary-label">ETAPA ACTUAL</span><strong>03 / @ProjectDefinition.TotalStages</strong></div>
+        <div><span class="status-summary-label">PLATAFORMA</span><strong>.NET 10 · Blazor WASM</strong></div>
+        <div><span class="status-summary-label">COMPONENTES</span><strong>MudBlazor 9</strong></div>
     </div>
 
-    <h2 class="status-section-title">Estructura actual</h2>
+    <h2 class="status-section-title">Componentes implementados</h2>
     <div class="status-grid">
-        <article class="status-card">
-            <span class="status-flag">BASE DISPONIBLE</span>
+        <MudPaper Elevation="0" Outlined="true" Class="status-card samurai-mud-paper">
+            <span class="status-flag">DISPONIBLE</span>
             <h3>Samurai.Web</h3>
-            <p>Interfaz con componentes Razor, enrutamiento local y una estructura visual adaptable.</p>
-        </article>
-        <article class="status-card">
-            <span class="status-flag">BASE DISPONIBLE</span>
+            <p>Layout, navegación, identidad gráfica, tema oscuro y componentes Razor de MudBlazor.</p>
+        </MudPaper>
+        <MudPaper Elevation="0" Outlined="true" Class="status-card samurai-mud-paper">
+            <span class="status-flag">DISPONIBLE</span>
             <h3>Samurai.Core</h3>
-            <p>Biblioteca independiente para alojar las reglas del dominio en las próximas etapas.</p>
-        </article>
-        <article class="status-card">
-            <span class="status-flag">PRUEBAS PREPARADAS</span>
+            <p>Biblioteca separada para las futuras reglas de las lecciones y el progreso.</p>
+        </MudPaper>
+        <MudPaper Elevation="0" Outlined="true" Class="status-card samurai-mud-paper">
+            <span class="status-flag">PREPARADO</span>
             <h3>Samurai.Tests</h3>
-            <p>Proyecto xUnit con pruebas unitarias iniciales. Su resultado se verifica en la terminal.</p>
-        </article>
+            <p>Pruebas xUnit existentes; su resultado debe verificarse mediante <code>dotnet test</code>.</p>
+        </MudPaper>
     </div>
 
-    <div class="status-warning">
-        <div>
-            <strong>Funciones todavía no implementadas</strong>
-            <p>MudBlazor, lecciones, XP, clanes jugables, almacenamiento del progreso, PWA y ejecución de código llegarán en las etapas previstas.</p>
-        </div>
-        <span class="status-warning-index">PRÓXIMO: ETAPA 03</span>
-    </div>
+    <MudAlert Severity="Severity.Warning" Variant="Variant.Outlined" Class="samurai-status-alert">
+        Aún no existen sesiones de lecciones, XP, rangos, mapa interactivo, almacenamiento de progreso, PWA ni ejecución de código.
+        Se incorporarán en las etapas establecidas del proyecto.
+    </MudAlert>
 
-    <NavLink href="/" class="button button-secondary">← Regresar al inicio</NavLink>
+    <MudButton Href="/" Variant="Variant.Outlined" Color="Color.Secondary" Class="samurai-cta-outline">
+        Regresar al inicio
+    </MudButton>
 </section>

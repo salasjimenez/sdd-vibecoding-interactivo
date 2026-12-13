@@ -1,10 +1,18 @@
 @inherits LayoutComponentBase
 
-<div class="app-shell">
+@* Un unico proveedor de tema para toda la aplicacion *@
+<MudThemeProvider Theme="@SamuraiTheme.Default"
+                  IsDarkMode="true"
+                  ObserveSystemDarkModeChange="false" />
+<MudPopoverProvider />
+<MudDialogProvider />
+<MudSnackbarProvider />
+
+<MudLayout Class="samurai-layout">
     <a class="skip-link" href="#main-content">Saltar al contenido</a>
 
-    <header class="site-header">
-        <div class="site-header-inner">
+    <MudAppBar Fixed="true" Dense="true" Elevation="0" Class="samurai-appbar">
+        <MudContainer MaxWidth="MaxWidth.Large" Class="samurai-header-inner">
             <NavLink href="/" Match="NavLinkMatch.All" class="site-brand" aria-label="SAMURAI, ir al inicio">
                 <span class="site-brand-emblem">
                     <img src="images/samurai-logo.svg" alt="" width="48" height="48" />
@@ -15,23 +23,30 @@
                 </span>
             </NavLink>
 
-            <nav class="site-nav" aria-label="Navegación principal">
-                <NavLink href="/" Match="NavLinkMatch.All">Inicio</NavLink>
-                <NavLink href="/estado">Estado técnico</NavLink>
+            <MudSpacer />
+
+            <nav class="samurai-navigation" aria-label="Navegación principal">
+                <MudButton Href="/" Variant="Variant.Text" Color="Color.Inherit" Class="samurai-nav-button">
+                    Inicio
+                </MudButton>
+                <MudButton Href="/estado" Variant="Variant.Text" Color="Color.Inherit" Class="samurai-nav-button">
+                    Estado técnico
+                </MudButton>
             </nav>
+            <span class="samurai-version" title="Base visual, sin lecciones jugables">V3</span>
+        </MudContainer>
+    </MudAppBar>
 
-            <span class="site-release" title="Vista técnica de la etapa 2">V2 · BASE TÉCNICA</span>
-        </div>
-    </header>
+    <MudMainContent Class="samurai-main-content">
+        <main id="main-content" class="site-main">
+            @Body
+        </main>
 
-    <main id="main-content" class="site-main">
-        @Body
-    </main>
-
-    <footer class="site-footer">
-        <div class="site-footer-inner">
-            <span>© SAMURAI · Formación con práctica</span>
-            <span>Etapa 02 / 50 <span class="footer-separator">·</span> Sin cuentas ni datos en servidores</span>
-        </div>
-    </footer>
-</div>
+        <footer class="site-footer">
+            <div class="site-footer-inner">
+                <span>© SAMURAI · Aprender mediante la práctica</span>
+                <span>Etapa 03 / 50 <span class="footer-separator">·</span> Sin cuentas ni funciones sociales</span>
+            </div>
+        </footer>
+    </MudMainContent>
+</MudLayout>
