@@ -1,11 +1,14 @@
-# .NET: binarios y artefactos generados
+# .NET: compilacion, pruebas y publicacion
 **/bin/
 **/obj/
 **/TestResults/
 artifacts/
 publish/
+coverage/
+*.coverage
+*.coveragexml
 
-# IDE y sistema operativo
+# Editores y sistema operativo
 .vs/
 .vscode/
 .idea/
@@ -14,15 +17,38 @@ publish/
 *.sln.docstates
 .DS_Store
 Thumbs.db
+*~
+*.swp
 
-# Archivos privados / temporales
+# Configuracion privada y credenciales (nunca subir a Git)
 .env
 .env.*
-!.env.example
+**/.env
+**/.env.*
+*.pfx
+*.p12
+*.pem
+*.key
+*.secrets.json
+appsettings.*.local.json
+
+# Contenedores: configuracion exclusiva del desarrollador
+compose.override.yaml
+compose.override.yml
+docker-compose.override.yml
+.devcontainer/*.local.json
+
+# Registros y temporales
 *.log
 *.tmp
 *.bak
+*.pid
 
 # Cache de Python
 **/__pycache__/
 *.py[cod]
+.pytest_cache/
+
+# Archivos temporales de herramientas
+.cache/
+.tmp/

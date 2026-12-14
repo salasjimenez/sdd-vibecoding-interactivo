@@ -1,0 +1,50 @@
+# SOLO entorno local. No es un contenedor de produccion.
+services:
+  samurai-dev:
+    image: samurai-dev:etapa4
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    init: true
+    working_dir: /workspace
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://0.0.0.0:5127
+      DOTNET_USE_POLLING_FILE_WATCHER: "1"
+      DOTNET_CLI_HOME: /home/app
+      NUGET_PACKAGES: /home/app/.nuget/packages
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      DOTNET_NOLOGO: "true"
+    ports:
+      - "127.0.0.1:5127:5127"
+    volumes:
+      - type: bind
+        source: .
+        target: /workspace
+      - type: volume
+        source: samurai_nuget
+        target: /home/app/.nuget/packages
+    command:
+      - dotnet
+      - watch
+      - --non-interactive
+      - --project
+      - Samurai.Web/Samurai.Web.csproj
+      - run
+      - --no-launch-profile
+      - --urls
+      - http://0.0.0.0:5127
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "--show-error", "http://127.0.0.1:5127/"]
+      start_period: 90s
+      interval: 10s
+      timeout: 5s
+      retries: 30
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: "no"
+
+volumes:
+  samurai_nuget:

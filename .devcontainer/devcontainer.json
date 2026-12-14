@@ -1,0 +1,28 @@
+{
+  "name": "SAMURAI - Desarrollo .NET 10",
+  "dockerComposeFile": "../compose.dev.yaml",
+  "service": "samurai-dev",
+  "runServices": ["samurai-dev"],
+  "workspaceFolder": "/workspace",
+  "remoteUser": "app",
+  "overrideCommand": false,
+  "shutdownAction": "stopCompose",
+  "forwardPorts": [5127],
+  "portsAttributes": {
+    "5127": {
+      "label": "SAMURAI - Desarrollo local",
+      "onAutoForward": "ignore"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-dotnettools.csharp",
+        "ms-python.python"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  }
+}
